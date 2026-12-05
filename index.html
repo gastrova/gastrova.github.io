@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="Gastrova: GitHub Pages üzerinde çalışan çevrimdışı QR restoran menüsü ve tarayıcı tabanlı CMS. SQL veritabanı veya uygulama sunucusu gerekmez.">
+  <meta name="keywords" content="Gastrova, QR menu, restaurant CMS, PWA, offline-first, syl, sylambar, sylsir, syldamga, GitHub Pages">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gastrova — QR Menü ve Restoran CMS">
+  <meta property="og:description" content="Çevrimdışı çalışabilen, çok dilli QR menü ve tarayıcı tabanlı restoran yönetimi.">
+  <meta property="og:url" content="https://gastrova.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://gastrova.github.io/">
+  <title>Gastrova — Modern QR Menü & Restoran CMS</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Gastrova",
+    "url": "https://gastrova.github.io/",
+    "description": "GitHub Pages üzerinde çalışan çevrimdışı QR restoran menüsü ve statik CMS demosu.",
+    "sameAs": [
+      "https://github.com/gastrova",
+      "https://github.com/gastrova/gastrova-demo-qr-menu"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251f;
+      --muted: #6d776f;
+      --paper: #f4f1e9;
+      --card: #fffdf8;
+      --line: #dedfd5;
+      --accent: #c9774e;
+      --green: #293d32;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar { position: sticky; z-index: 3; top: 0; border-bottom: 1px solid #dedfd5cc; background: #f4f1e9eF; backdrop-filter: blur(14px); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font: 700 1.45rem Georgia, serif; text-decoration: none; letter-spacing: -.05em; }
+    .brand-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px; color: #fffaf1; background: var(--green); font-size: 1.25rem; }
+    .brand em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; align-items: center; gap: 21px; }
+    .nav-links a { color: var(--muted); font-size: .83rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .language { padding: 8px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); cursor: pointer; font-weight: 700; }
+    .hero { overflow: hidden; position: relative; padding: 92px 0 84px; color: #fbf8ef; background: var(--green); }
+    .hero::after { position: absolute; right: -100px; bottom: -240px; width: 620px; height: 620px; border: 1px solid #ffffff24; border-radius: 50%; box-shadow: 0 0 0 44px #ffffff0a, 0 0 0 100px #ffffff08; content: ""; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
+    .eyebrow { color: #e4a77d; font-size: .72rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin: 17px 0; font: 500 clamp(3.1rem, 7vw, 6.2rem)/.98 Georgia, serif; letter-spacing: -.065em; }
+    .hero-copy { max-width: 570px; color: #d7ded6; font-size: 1.05rem; line-height: 1.75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid transparent; border-radius: 10px; background: var(--accent); color: #fff; font-size: .88rem; font-weight: 750; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #b66942; }
+    .button.light { border-color: #ffffff3d; background: transparent; color: #fff; }
+    .preview { position: relative; max-width: 380px; justify-self: center; padding: 15px; border: 1px solid #ffffff2b; border-radius: 25px; background: #ffffff12; box-shadow: 0 25px 70px #0003; transform: rotate(2deg); }
+    .phone { overflow: hidden; width: 255px; border: 7px solid #17231e; border-radius: 24px; color: var(--ink); background: var(--card); }
+    .phone-head { padding: 23px 17px 15px; color: #fff; background: linear-gradient(140deg, #32463a, #a45b3c); }
+    .phone-head small { letter-spacing: .14em; }
+    .phone-head strong { display: block; margin-top: 12px; font: 500 1.75rem Georgia, serif; }
+    .phone-body { display: grid; gap: 10px; padding: 15px; }
+    .dish { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font-size: .76rem; }
+    .dish span { color: var(--muted); }
+    .dish b { white-space: nowrap; }
+    .status-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .status-strip span { padding: 8px 11px; border: 1px solid #ffffff28; border-radius: 99px; color: #e3e8e1; font-size: .76rem; }
+    .section { padding: 82px 0; }
+    .section-head { max-width: 720px; margin-bottom: 31px; }
+    .section-head h2 { margin: 10px 0 12px; font: 500 clamp(2.2rem, 4vw, 3.8rem)/1.05 Georgia, serif; letter-spacing: -.05em; }
+    .section-head p { color: var(--muted); line-height: 1.75; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); }
+    .card-number { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 19px; border-radius: 12px; color: #9c573a; background: #f5e9dd; font-weight: 800; }
+    .card h3 { margin-bottom: 9px; font: 600 1.35rem Georgia, serif; }
+    .card p { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.7; }
+    .ecosystem { background: #ebe8de; }
+    .ecosystem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .eco-card { min-height: 240px; padding: 25px; border: 1px solid #d6d5ca; border-radius: 18px; background: #f8f6ef; }
+    .eco-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 600 1.55rem Georgia, serif; }
+    .eco-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: white; background: var(--green); font: 700 .9rem ui-monospace, monospace; }
+    .eco-card p { color: var(--muted); line-height: 1.72; }
+    .eco-card a { color: #9b5535; font-size: .84rem; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .callout { margin-top: 16px; padding: 17px 19px; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; color: var(--muted); background: #fffaf0; line-height: 1.7; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .step { padding: 21px; border-top: 2px solid var(--accent); }
+    .step small { color: var(--accent); font-weight: 800; letter-spacing: .14em; }
+    .step h3 { margin: 12px 0 8px; font: 600 1.25rem Georgia, serif; }
+    .step p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+    .demo { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 32px; border-radius: 19px; color: #fffaf1; background: var(--green); }
+    .demo h2 { margin: 8px 0; font: 500 clamp(2rem, 4vw, 3rem) Georgia, serif; }
+    .demo p { max-width: 720px; margin: 0; color: #d7ded6; line-height: 1.7; }
+    .demo-login { min-width: 205px; padding: 15px; border: 1px solid #ffffff37; border-radius: 13px; background: #ffffff12; }
+    .demo-login small, .demo-login strong { display: block; }
+    .demo-login small { color: #d7ded6; font-size: .75rem; }
+    .demo-login strong { margin-top: 7px; font: 700 1rem ui-monospace, monospace; }
+    .warning { margin-top: 12px !important; color: #e9bd9e !important; font-size: .79rem; }
+    .final-cta { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .final-cta h2 { margin: 0; font: 500 clamp(1.8rem, 4vw, 2.8rem) Georgia, serif; }
+    footer { padding: 30px 0 36px; color: var(--muted); font-size: .82rem; line-height: 1.7; }
+    .thanks { max-width: 900px; margin-bottom: 15px; color: var(--ink); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 15px; }
+    .footer-links a { color: #9b5535; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 620px); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 10px; }
+      .nav-links a:not(.button) { display: none; }
+      .hero { padding: 62px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .preview { width: min(100%, 340px); }
+      .section { padding: 60px 0; }
+      .grid, .ecosystem-grid, .steps { grid-template-columns: 1fr; }
+      .demo { grid-template-columns: 1fr; padding: 24px; }
+      .final-cta { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-icon">g</span><span>gastro<em>va</em></span></a>
+      <div class="nav-links">
+        <a href="#platform"><span class="tr">Platform</span><span class="en" hidden>Platform</span></a>
+        <a href="#ecosystem"><span class="tr">syl ekosistemi</span><span class="en" hidden>syl ecosystem</span></a>
+        <a href="#how"><span class="tr">Nasıl çalışır?</span><span class="en" hidden>How it works</span></a>
+        <a class="button" href="https://gastrova.github.io/gastrova-demo-qr-menu/"><span class="tr">Canlı menü ↗</span><span class="en" hidden>Live menu ↗</span></a>
+        <button class="language" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">GASTROVA · OPEN SOURCE RESTAURANT CMS</div>
+          <h1><span class="tr">Menünüz.<br>Her masada.</span><span class="en" hidden>Your menu.<br>At every table.</span></h1>
+          <p class="hero-copy"><span class="tr">Restoran menünüzü QR ile paylaşın, ürün ve sayfalarınızı görsel yönetim panelinden düzenleyin. GitHub Pages üzerinde çalışan, çevrimdışı destekli ve açık kaynak bir başlangıç noktası.</span><span class="en" hidden>Share your restaurant menu by QR code and manage products and pages from a visual CMS. An open-source, offline-capable starting point hosted on GitHub Pages.</span></p>
+          <div class="actions">
+            <a class="button" href="https://gastrova.github.io/gastrova-demo-qr-menu/menu"><span class="tr">Menüyü keşfet ↗</span><span class="en" hidden>Explore the menu ↗</span></a>
+            <a class="button light" href="https://github.com/gastrova/gastrova-demo-qr-menu"><span class="tr">GitHub deposu ↗</span><span class="en" hidden>GitHub repository ↗</span></a>
+          </div>
+          <div class="status-strip">
+            <span>SQL gerektirmez · No SQL</span><span>Offline-first PWA</span><span>HTML · CSS · JavaScript · syl data</span>
+          </div>
+        </div>
+        <div class="preview" aria-label="QR menu preview">
+          <div class="phone">
+            <div class="phone-head"><small>GASTROVA · KARAKÖY</small><strong><span class="tr">Mevsimin<br>lezzetleri</span><span class="en" hidden>Flavours<br>of the season</span></strong></div>
+            <div class="phone-body">
+              <div class="dish"><span><b>Izgara levrek</b><br>200 g · alerjen bilgisi</span><b>₺420</b></div>
+              <div class="dish"><span><b>Köz patlıcan</b><br>Vegan · glutensiz</span><b>₺180</b></div>
+              <div class="dish"><span><b>Fıstıklı tatlı</b><br>İçerik ve porsiyon</span><b>₺240</b></div>
+              <div class="dish"><span>14 temel alerjen</span><b>i</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="platform">
+      <div class="section-head">
+        <div class="eyebrow">A STATICS-FIRST TOOLKIT</div>
+        <h2><span class="tr">Sunucu maliyeti ve kurulum karmaşası olmadan başlayın.</span><span class="en" hidden>Start without server costs or setup complexity.</span></h2>
+        <p><span class="tr">Gastrova, menü verisini proje dosyalarında tutar; web uygulaması GitHub Pages'ten sunulur. Yönetim değişiklikleri önce bu cihazdaki tarayıcıya kaydedilir. Diğer cihazlara dağıtmak için dosyaları kendi deponuza yayınlayabilirsiniz.</span><span class="en" hidden>Gastrova keeps menu data in project files and serves the web app from GitHub Pages. Admin edits are first saved in this device's browser. Publish files to your own repository to distribute changes to other devices.</span></p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="card-number">01</div><h3><span class="tr">QR menü ve PWA</span><span class="en" hidden>QR menu and PWA</span></h3><p><span class="tr">Mobil öncelikli menü, arama, kategori ve alerjen/diyet filtreleri. İlk çevrimiçi ziyaretten sonra önbelleğe alınan içerik aynı cihazda çevrimdışı açılabilir.</span><span class="en" hidden>Mobile-first menu, search, categories and allergen/diet filters. After the first online visit, cached content can open offline on the same device.</span></p></article>
+        <article class="card"><div class="card-number">02</div><h3><span class="tr">Görsel CMS</span><span class="en" hidden>Visual CMS</span></h3><p><span class="tr">JSON kodu göstermeyen formlarla ürün, kategori, varyant, alerjen, çeviri ve kurumsal sayfaları yönetin.</span><span class="en" hidden>Manage products, categories, variants, allergens, translations and restaurant pages with forms instead of editing JSON by hand.</span></p></article>
+        <article class="card"><div class="card-number">03</div><h3><span class="tr">İçerik şeffaflığı</span><span class="en" hidden>Clear menu information</span></h3><p><span class="tr">Porsiyon, gramaj, fiyat, enerji, içerik, et türü ve uyarı alanları; 14 temel alerjen için filtrelenebilir etiketler.</span><span class="en" hidden>Portion, weight, price, energy, ingredients, meat type and warning fields, with filterable labels for the 14 major allergens.</span></p></article>
+        <article class="card"><div class="card-number">04</div><h3><span class="tr">Açık ve taşınabilir</span><span class="en" hidden>Open and portable</span></h3><p><span class="tr">Projeyi fork edin, ücretsiz statik hostingte çalıştırın veya JSON ve Deflate yedeğini indirin. SQL hizmeti ya da uygulama sunucusu kullanılmaz.</span><span class="en" hidden>Fork the project, host it on a static hosting service, or download JSON and Deflate backups. No SQL service or application server is used.</span></p></article>
+      </div>
+    </section>
+
+    <section class="section ecosystem" id="ecosystem">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">BUILT AROUND THE SYL ECOSYSTEM</div>
+          <h2><span class="tr">Dört fikir, tek hafif mimari.</span><span class="en" hidden>Four ideas, one lightweight architecture.</span></h2>
+          <p><span class="tr">Gastrova, aşağıdaki açık kaynak projelerinin yaklaşımını örnek uygulama içinde gösterir. Entegrasyonların kapsamı ve sınırları kaynak kodu ve README'de açıklanır.</span><span class="en" hidden>Gastrova demonstrates the approaches of these open-source projects in a practical application. Integration scope and limitations are documented in the source and README.</span></p>
+        </div>
+        <div class="ecosystem-grid">
+          <article class="eco-card"><h3><span class="eco-mark">syl</span>syl</h3><p><span class="tr">Dil ve tema verisini içerikten ayırmaya odaklanır. Gastrova'da ürün, sayfa ve çeviri metinleri `menu.syl` / `site.syl`; renk ve arayüz belirteçleri `tema.bezeme` dosyalarında JSON biçiminde tutulur. Tarayıcı bunları doğrudan okuyabildiği için derleme adımı gerekmez.</span><span class="en" hidden>Focuses on separating language and theme data from application content. In Gastrova, product, page and translation data lives in `menu.syl` / `site.syl`, while colors and interface tokens live in `tema.bezeme` as JSON. The browser reads these files without a build step.</span></p><a href="https://github.com/mustafa-soylu-full-stack-developer/syl">syl repository ↗</a></article>
+          <article class="eco-card"><h3><span class="eco-mark">sA</span>sylambar</h3><p><span class="tr">Deflate ile sıkıştırılmış JSON veri kapsayıcısı yaklaşımı. Tarayıcıdaki menü CRUD işlemleri yerel depoda saklanır ve `veritabani.sylambar` olarak indirilebilir. Bu yerel depo cihazlar arasında kendiliğinden eşitlenmez; yayınlama için depo dosyaları güncellenir.</span><span class="en" hidden>A Deflate-compressed JSON datastore approach. Menu CRUD changes are saved in browser-local storage and can be downloaded as `veritabani.sylambar`. This local datastore does not sync across devices by itself; repository files must be published to distribute updates.</span></p><a href="https://github.com/mustafa-soylu-full-stack-developer/sylambar">sylambar repository ↗</a></article>
+          <article class="eco-card"><h3><span class="eco-mark">sS</span>sylsir</h3><p><span class="tr">PBKDF2-HMAC-SHA256 ile anahtar türetme ve AES-256-GCM ile tarayıcıdaki isteğe bağlı token kasasını şifreleme yaklaşımı. Statik sitede parola gerçek sunucu kimlik doğrulaması değildir; yayımlanan dosyalar ve menü herkese açıktır.</span><span class="en" hidden>A browser-side encryption approach using PBKDF2-HMAC-SHA256 key derivation and AES-256-GCM for an optional local token vault. A password in a static site is not server-side authentication; published files and menus are public.</span></p><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir">sylsir repository ↗</a></article>
+          <article class="eco-card"><h3><span class="eco-mark">sD</span>syldamga</h3><p><span class="tr">Masa numaralı QR PNG üretimi ve fotoğraflar arasında 64-bit dHash/Hamming uzaklığıyla görsel benzerlik kontrolü. Bu, kriptografik sahtecilik kanıtı veya yüz tanıma değildir. Fotoğrafla bağlantı açma ya da yüz görselini şifreleme bu demoda uygulanmaz.</span><span class="en" hidden>Table-specific QR PNG generation and visual similarity checks using 64-bit dHash/Hamming distance. This is not cryptographic proof against forgery or face recognition. Photo-triggered navigation and face-image encryption are not implemented in this demo.</span></p><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga">syldamga repository ↗</a></article>
+        </div>
+        <div class="callout"><span class="tr"><b>Önemli:</b> Yerel düzenlemeler bu tarayıcıya özeldir. Birden fazla cihazda görünmesi için içeriği kendi GitHub deponuza yayınlayın. Şifreleme; yayımlanmış herkese açık veriyi, istemci kodunu veya statik demo girişini gizlemez.</span><span class="en" hidden><b>Important:</b> Local edits belong to this browser. Publish content to your own GitHub repository to make it available across devices. Encryption does not hide public files, client-side code or the static demo login.</span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section-head">
+        <div class="eyebrow">THREE STEPS</div>
+        <h2><span class="tr">Menünüzü yayına alın.</span><span class="en" hidden>Get your menu online.</span></h2>
+      </div>
+      <div class="steps">
+        <article class="step"><small>01 · FORK</small><h3><span class="tr">Projeyi kopyalayın</span><span class="en" hidden>Fork the project</span></h3><p><span class="tr">GitHub deposunu kendi hesabınıza alın ve Pages'i `main / root` üzerinden etkinleştirin.</span><span class="en" hidden>Fork the GitHub repository and enable Pages from `main / root`.</span></p></article>
+        <article class="step"><small>02 · CUSTOMIZE</small><h3><span class="tr">İçeriği düzenleyin</span><span class="en" hidden>Customize your content</span></h3><p><span class="tr">Demo yönetim panelinden ürün, fiyat seçeneği, alerjen, görsel ve sayfaları yönetin; verileri yedekleyin.</span><span class="en" hidden>Manage products, price options, allergens, images and pages in the admin panel; download backups.</span></p></article>
+        <article class="step"><small>03 · PUBLISH</small><h3><span class="tr">QR kodu masaya koyun</span><span class="en" hidden>Put a QR code on the table</span></h3><p><span class="tr">Kendi deponuza yayınlayın, masa numaralı QR PNG üretin ve müşterilerle paylaşın.</span><span class="en" hidden>Publish to your repository, generate table-specific QR PNGs and share your menu with guests.</span></p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="demo">
+      <div class="demo">
+        <div>
+          <div class="eyebrow">TRY THE PUBLIC DEMO</div>
+          <h2><span class="tr">Önce deneyin. Sonra kendi menünüzü kurun.</span><span class="en" hidden>Try it first. Then build your own menu.</span></h2>
+          <p><span class="tr">Demo değişiklikleri yalnızca kullandığınız tarayıcıda tutulur; ortak demo deposuna yazılmaz. Gerçek restoranınız için projeyi fork edin ve kendi yayınlama ayarlarınızı kullanın.</span><span class="en" hidden>Demo edits stay in the browser you are using; they are not written to the shared demo repository. Fork the project and use your own publishing settings for a real restaurant.</span></p>
+          <p class="warning"><span class="tr">Bu giriş herkese açıktır ve güvenli kimlik doğrulaması değildir. Gerçek işletme parolası veya gizli veri kullanmayın.</span><span class="en" hidden>This login is public and is not secure authentication. Do not use a real business password or store confidential data.</span></p>
+        </div>
+        <div class="demo-login"><small>Demo admin · <a href="https://gastrova.github.io/gastrova-demo-qr-menu/admin">Paneli aç ↗</a></small><strong>admin / gastrova2026</strong></div>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://github.com/gastrova/gastrova-demo-qr-menu/archive/refs/heads/main.zip"><span class="tr">Projeyi ZIP indir ↓</span><span class="en" hidden>Download project ZIP ↓</span></a>
+        <a class="button" href="https://github.com/gastrova/gastrova-demo-qr-menu"><span class="tr">GitHub'da incele ↗</span><span class="en" hidden>View on GitHub ↗</span></a>
+        <a class="button" href="https://github.com/users/gastrova/projects/1"><span class="tr">Gastrova Project ↗</span><span class="en" hidden>Gastrova Project ↗</span></a>
+      </div>
+    </section>
+
+    <section class="wrap final-cta">
+      <h2><span class="tr">Açık kaynak. Hafif. Restoranınızın kontrolünde.</span><span class="en" hidden>Open source. Lightweight. In your restaurant's control.</span></h2>
+      <a class="button" href="https://github.com/gastrova/gastrova-demo-qr-menu"><span class="tr">Başlayın ↗</span><span class="en" hidden>Get started ↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p class="thanks">Bu proje, 'syl' ekosisteminin fikir babası ve geliştiricisi Mustafa SOYLU'nun açık kaynak mimarisi temel alınarak geliştirilmiştir. Kendisine açık kaynak dünyasına katkıları için teşekkür ederiz.</p>
+    <div class="footer-links">
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/syl">syl</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/sylambar">sylambar</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir">sylsir</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga">syldamga</a>
+      <a href="https://github.com/gastrova/gastrova-demo-qr-menu">Gastrova GitHub</a>
+    </div>
+    <p>© <span id="year"></span> Gastrova · <span class="tr">Açık kaynak tanıtım ve demo</span><span class="en" hidden>Open-source project and demo</span></p>
+  </footer>
+  <script>
+    const languageButton = document.getElementById("language-toggle");
+    languageButton.addEventListener("click", () => {
+      const english = document.documentElement.lang === "tr";
+      document.documentElement.lang = english ? "en" : "tr";
+      document.querySelectorAll(".tr, .en").forEach((item) => { item.hidden = item.classList.contains(english ? "tr" : "en"); });
+      languageButton.textContent = english ? "TR" : "EN";
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
